@@ -306,8 +306,8 @@ pub let other_primitive : ReadOnlyArray[(Symbol, Value)] = [
 ]
 
 ///|
-pub let all_base_primitive : ReadOnlyArray[(Symbol, Value)] = [
+pub let all_base_primitive : ReadOnlyArray[(Symbol, Value)] = [|
     ..number_primitive, ..pair_primitive, ..string_primitive, ..vector_primitive,
     ..other_primitive,
-  ]
+  |]
   |> ReadOnlyArray::from_iter

@@ -72,7 +72,7 @@ pub fn Environment::define_vars(
 }
 
 ///|
-pub fn Environment::extend(
+pub fn Environment::extend_(
   self : Environment,
   names : FixedArray[Symbol],
   values : FixedArray[Value],

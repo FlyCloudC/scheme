@@ -82,55 +82,120 @@ test "parse then to_string = identify" {
 
 ///|
 test "parse list" {
-  debug_inspect(try? parse("(1)"), content=(
-    #|Ok([<Value: (1)>])
-  ))
-  debug_inspect(try? parse("(2)("), content="Err(UnexpectedEndOfInput)")
-  debug_inspect(try? parse("(3 (4 5)"), content="Err(UnexpectedEndOfInput)")
-  debug_inspect(try? parse("(3 (4 5))"), content=(
-    #|Ok([<Value: (3 (4 5))>])
-  ))
-  debug_inspect(try? parse("(3 (4 5)))"), content="Err(UnexpectedToken(Rp))")
+  debug_inspect(
+    parse("(1)"),
+    content=(
+      #|[<Value: (1)>]
+    ),
+  )
+  debug_inspect(
+    @test.expect_error(() => parse("(2)(")),
+    content=(
+      #|UnexpectedEndOfInput
+    ),
+  )
+  debug_inspect(
+    @test.expect_error(() => parse("(3 (4 5)")),
+    content=(
+      #|UnexpectedEndOfInput
+    ),
+  )
+  debug_inspect(
+    parse("(3 (4 5))"),
+    content=(
+      #|[<Value: (3 (4 5))>]
+    ),
+  )
+  debug_inspect(
+    @test.expect_error(() => parse("(3 (4 5)))")),
+    content=(
+      #|UnexpectedToken(Rp)
+    ),
+  )
 }
 
 ///|
 test "parse dot list" {
   debug_inspect(
-    try? parse("(1 2 . 3 4)"),
-    content="Err(MoreThanOneAfterDot(Int(4)))",
+    @test.expect_error(() => parse("(1 2 . 3 4)")),
+    content=(
+      #|MoreThanOneAfterDot(Int(4))
+    ),
   )
-  debug_inspect(try? parse("(1 2 .)"), content="Err(UnexpectedToken(Rp))")
-  debug_inspect(try? parse("(1 2 . )"), content="Err(UnexpectedToken(Rp))")
-  debug_inspect(parse("(1 2 . 3)"), content=(
-    #|[<Value: (1 2 . 3)>]
-  ))
-  debug_inspect(parse("(1 2 .3)"), content=(
-    #|[<Value: (1 2 . 3)>]
-  ))
+  debug_inspect(
+    @test.expect_error(() => parse("(1 2 .)")),
+    content=(
+      #|UnexpectedToken(Rp)
+    ),
+  )
+  debug_inspect(
+    @test.expect_error(() => parse("(1 2 . )")),
+    content=(
+      #|UnexpectedToken(Rp)
+    ),
+  )
+  debug_inspect(
+    parse("(1 2 . 3)"),
+    content=(
+      #|[<Value: (1 2 . 3)>]
+    ),
+  )
+  debug_inspect(
+    parse("(1 2 .3)"),
+    content=(
+      #|[<Value: (1 2 . 3)>]
+    ),
+  )
 }
 
 ///|
 test "parse quote" {
-  debug_inspect(try? parse("'"), content="Err(UnexpectedEndOfInput)")
-  debug_inspect(parse("'a"), content=(
-    #|[<Value: (quote a)>]
-  ))
-  debug_inspect(parse("'()"), content=(
-    #|[<Value: (quote ())>]
-  ))
-  debug_inspect(parse("''a"), content=(
-    #|[<Value: (quote (quote a))>]
-  ))
-  debug_inspect(parse("'(a 2)"), content=(
-    #|[<Value: (quote (a 2))>]
-  ))
-  debug_inspect(parse("''(a 2)"), content=(
-    #|[<Value: (quote (quote (a 2)))>]
-  ))
-  debug_inspect(parse("f'a"), content=(
-    #|[<Value: f>, <Value: (quote a)>]
-  ))
-  debug_inspect(parse("f'a'b"), content=(
-    #|[<Value: f>, <Value: (quote a)>, <Value: (quote b)>]
-  ))
+  debug_inspect(
+    @test.expect_error(() => parse("'")),
+    content=(
+      #|UnexpectedEndOfInput
+    ),
+  )
+  debug_inspect(
+    parse("'a"),
+    content=(
+      #|[<Value: (quote a)>]
+    ),
+  )
+  debug_inspect(
+    parse("'()"),
+    content=(
+      #|[<Value: (quote ())>]
+    ),
+  )
+  debug_inspect(
+    parse("''a"),
+    content=(
+      #|[<Value: (quote (quote a))>]
+    ),
+  )
+  debug_inspect(
+    parse("'(a 2)"),
+    content=(
+      #|[<Value: (quote (a 2))>]
+    ),
+  )
+  debug_inspect(
+    parse("''(a 2)"),
+    content=(
+      #|[<Value: (quote (quote (a 2)))>]
+    ),
+  )
+  debug_inspect(
+    parse("f'a"),
+    content=(
+      #|[<Value: f>, <Value: (quote a)>]
+    ),
+  )
+  debug_inspect(
+    parse("f'a'b"),
+    content=(
+      #|[<Value: f>, <Value: (quote a)>, <Value: (quote b)>]
+    ),
+  )
 }

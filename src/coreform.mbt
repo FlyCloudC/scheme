@@ -73,7 +73,7 @@ pub fn Value::to_core_form(self : Value) -> CoreForm raise FromSexpError {
   let to_seq = fn(r) raise FromSexpError {
     let length = proper_list_length(r)
     guard length > 0 else { raise FromSexpError(self) }
-    guard to_core_from_list(r, length - 1) is (bodys, Pair(bodye, _))
+    guard! to_core_from_list(r, length - 1) is (bodys, Pair(bodye, _))
     Begin(bodys, bodye.to_core_form())
   }
   let to_parms = fn(parms_list) raise FromSexpError {
@@ -126,9 +126,9 @@ fn to_core_from_list(
   ls : Value,
   length : Int,
 ) -> (FixedArray[CoreForm], Value) raise FromSexpError {
-  let dist = FixedArray::make(length, CoreForm::default())
+  let dist = FixedArray::make(length, Default::default())
   for i = 0, r = ls; i < length; {
-    guard r is Pair(l, r)
+    guard! r is Pair(l, r)
     dist[i] = l.to_core_form()
     continue i + 1, r
   } nobreak {

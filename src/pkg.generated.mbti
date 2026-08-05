@@ -81,7 +81,7 @@ pub(all) struct Environment {
 pub fn Environment::base() -> Self
 pub fn Environment::define_var(Self, @symbol.Symbol, Value) -> Unit
 pub fn Environment::define_vars(Self, ReadOnlyArray[(@symbol.Symbol, Value)]) -> Unit
-pub fn Environment::extend(Self, FixedArray[@symbol.Symbol], FixedArray[Value], Closure) -> Self
+pub fn Environment::extend_(Self, FixedArray[@symbol.Symbol], FixedArray[Value], Closure) -> Self
 pub fn Environment::lookup(Self, @symbol.Symbol) -> Value raise SchemeException
 pub fn Environment::set_var(Self, @symbol.Symbol, Value) -> Unit raise SchemeException
 pub impl Show for Environment
@@ -176,4 +176,3 @@ pub impl[A : ToSexp] ToSexp for Array[A]
 pub impl[A : ToSexp, B : ToSexp] ToSexp for Iter2[A, B]
 pub impl ToSexp for Json
 pub impl[A : ToSexp, B : ToSexp] ToSexp for (A, B)
-

@@ -3,6 +3,7 @@ import {
   "FlyCloudC/symbol",
   "moonbitlang/core/hashmap",
   "moonbitlang/core/debug",
+  "moonbitlang/core/test",
 }
 
 options(

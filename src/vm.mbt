@@ -87,7 +87,7 @@ fn VM::apply(vm : VM) -> Unit raise SchemeException {
       guard vm.rib.length() == clo.parm_names.length() else {
         raise ArgumentCount
       }
-      vm.env = clo.env.extend(clo.parm_names, vm.rib, clo)
+      vm.env = clo.env.extend_(clo.parm_names, vm.rib, clo)
       vm.next = clo.body
     }
     Primitive(p) =>
