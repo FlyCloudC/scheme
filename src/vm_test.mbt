@@ -1,7 +1,10 @@
 ///|
+using @scheme {type Value, type Environment, type VM}
+
+///|
 let env : Environment = {
   let env = Environment::base()
-  env.define_vars(all_base_primitive)
+  env.define_vars(@scheme.all_base_primitive)
   env
 }
 
@@ -9,12 +12,12 @@ let env : Environment = {
 #callsite(autofill(args_loc, loc))
 pub fn run(
   code : String,
-  content? : String = "",
+  content~ : String = "",
   loc~ : SourceLoc,
   args_loc~ : ArgsLoc,
 ) -> Unit raise {
-  let exps = parse(code)
-  let b = StringBuilder::new()
+  let exps = @scheme.parse(code)
+  let b = StringBuilder()
   let vm = VM::new(env~)
   let mut first = true
   for exp in exps {
@@ -107,7 +110,7 @@ test "proper tail call" {
   let code =
     #|((lambda (f) (f f))
     #| (lambda (f) (f f)))
-  let inst_def_f = parse(code)[0].to_core_form().compile()
+  let inst_def_f = @scheme.parse(code)[0].to_core_form().compile()
   let vm = VM::new(inst=inst_def_f, env=Environment::base())
   let stack_length = () => {
     for frame = vm.stack, i = 0; frame is Some(f); frame = f.stack {

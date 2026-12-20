@@ -1,9 +1,9 @@
 name = "FlyCloudC/scheme"
 
-version = "0.7.0"
+version = "0.8.0"
 
 import {
-  "FlyCloudC/symbol@0.3.0",
+  "FlyCloudC/symbol@0.5.1",
 }
 
 readme = "README.md"
@@ -16,6 +16,4 @@ keywords = [ "scheme", "s-expression", "interpreter" ]
 
 description = "A Scheme interpreter implemented in Moonbit for teaching purposes"
 
-options(
-  source: "src",
-)
+source = "src"

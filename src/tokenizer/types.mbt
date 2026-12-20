@@ -1,11 +1,13 @@
 ///|
+#derive(Debug)
 pub suberror ReadException {
   UnterminatedString(StringView)
   InvalidStringEscaping(StringView)
   InvalidAfterSharp(StringView)
-} derive(Debug)
+}
 
 ///|
+#derive(Debug, Eq)
 pub(all) enum Token {
   /// (
   Lp
@@ -21,8 +23,8 @@ pub(all) enum Token {
   ST
   /// #f
   SF
-  Int(Int)
+  Int(Int32)
   Double(Double)
   Symbol(String)
   String(String)
-} derive(Debug, Eq)
+}

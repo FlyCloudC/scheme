@@ -13,20 +13,20 @@ Reference:
 ```mbt check
 ///|
 test {
-  let env = Environment::base()
-  env.define_vars(number_primitive)
+  let env = @scheme.Environment::base()
+  env.define_vars(@scheme.number_primitive)
   let code =
     #|(define (fact x)
     #|   (if (= x 0)
     #|       1                      ; base case
     #|       (* x (fact (- x 1))))) ; rec case
     #|(fact 5)
-  let sexp : Array[Value] = parse(code)
-  let program : Array[CoreForm] = sexp.map(Value::to_core_form)
-  let inst : Array[Inst] = program.map(compile)
+  let sexp : Array[@scheme.Value] = @scheme.parse(code)
+  let program : Array[@scheme.CoreForm] = sexp.map(@scheme.Value::to_core_form)
+  let inst : Array[@scheme.Inst] = program.map(@scheme.compile)
 
   // make VM, load "(define (fact x) ...)" and env
-  let vm = VM::new(inst=inst[0], env~)
+  let vm = @scheme.VM::new(inst=inst[0], env~)
 
   // run, add "fact" to env
   vm.run_to_halt()

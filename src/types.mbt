@@ -2,14 +2,15 @@
 using @symbol {type Symbol}
 
 ///|
+#derive(Debug)
 pub(all) suberror SchemeException {
   UndefineVar(Symbol)
   CallNonProcedure
   ArgumentCount
-  TypeError(Int)
-  InvalidArgument(Int)
+  TypeError(Int32)
+  InvalidArgument(Int32)
   DevideZero
-} derive(Debug)
+}
 
 ///|
 pub struct Closure {
@@ -32,7 +33,7 @@ pub(all) enum Value {
   True
   False
   Pair(Value, Value)
-  Int(Int)
+  Int(Int32)
   Double(Double)
   Symbol(Symbol)
   String(String)
@@ -50,6 +51,7 @@ pub(all) struct Environment {
 }
 
 ///|
+#derive(Debug)
 pub enum CoreForm {
   SelfEval(Value)
   Var(Symbol)
@@ -60,7 +62,7 @@ pub enum CoreForm {
   Apply(CoreForm, FixedArray[CoreForm])
   Set(Symbol, CoreForm)
   Define(Symbol, CoreForm)
-} derive(Debug)
+}
 
 // -----------------------------
 // |            VM             |
@@ -74,8 +76,8 @@ pub enum Inst {
   Close(FixedArray[Symbol], Inst, Symbol?, Inst)
   Branch(Inst, Inst)
   Save(Inst, Inst)
-  Args(Int, Inst)
-  Push(Int, Inst)
+  Args(Int32, Inst)
+  Push(Int32, Inst)
   Apply
   Set(Symbol, Inst)
   Define(Symbol, Inst)
@@ -106,9 +108,10 @@ pub struct Frame {
 using @tokenizer {type Token}
 
 ///|
+#derive(Debug)
 pub suberror ParseException {
   UnexpectedToken(Token)
   MoreThanOneAfterDot(Token)
   UnexpectedEndOfInput
   ReadException(@tokenizer.ReadException)
-} derive(Debug)
+}

@@ -1,7 +1,7 @@
 ///|
 pub fn VM::new(
-  inst? : Inst = Return,
-  env? : Environment = Environment::base(),
+  inst~ : Inst = Return,
+  env~ : Environment = Environment::base(),
 ) -> VM {
   { //
     acc: Value::default(),
@@ -14,7 +14,7 @@ pub fn VM::new(
 
 ///|
 fn VM::save_frame(vm : VM, ret : Inst) -> Frame {
-  { ret, env: vm.env, rib: vm.rib, stack: vm.stack }
+  { ret, env: vm.env, rib: vm.rib, stack: vm.stack, }
 }
 
 ///|
@@ -60,7 +60,7 @@ pub fn VM::run_one_step(vm : VM) -> Unit raise SchemeException {
         Some(saved_frame) => vm.load_frame(saved_frame)
       }
     Close(parm_names, body, name, next) => {
-      vm.acc = Closure({ env: vm.env, parm_names, body, name })
+      vm.acc = Closure({ env: vm.env, parm_names, body, name, })
       vm.next = next
     }
     // Apply

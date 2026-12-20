@@ -5,7 +5,3 @@ import {
   "moonbitlang/core/debug",
   "moonbitlang/core/test",
 }
-
-options(
-  link: { "wasm-gc": { "use-js-builtin-string": true } },
-)

@@ -80,10 +80,10 @@ pub fn Environment::extend_(
 ) -> Environment {
   let binds = @hashmap.HashMap([], capacity=names.length())
   values.eachi(fn(i, v) { binds[names[i]] = v })
-  { binds, next: Some(self), closure: Some(closure) }
+  { binds, next: Some(self), closure: Some(closure), }
 }
 
 ///|
 pub fn Environment::base() -> Environment {
-  { next: None, binds: @hashmap.HashMap([]), closure: None }
+  { next: None, binds: @hashmap.HashMap([]), closure: None, }
 }

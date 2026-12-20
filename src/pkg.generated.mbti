@@ -6,6 +6,7 @@ import {
   "FlyCloudC/symbol",
   "moonbitlang/core/debug",
   "moonbitlang/core/hashmap",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -26,25 +27,28 @@ pub let string_primitive : ReadOnlyArray[(@symbol.Symbol, Value)]
 pub let vector_primitive : ReadOnlyArray[(@symbol.Symbol, Value)]
 
 // Errors
+#derive(@debug.Debug)
 pub(all) suberror FromSexpError {
   FromSexpError(Value)
-} derive(@debug.Debug)
+}
 
+#derive(@debug.Debug)
 pub suberror ParseException {
   UnexpectedToken(@tokenizer.Token)
   MoreThanOneAfterDot(@tokenizer.Token)
   UnexpectedEndOfInput
   ReadException(@tokenizer.ReadException)
-} derive(@debug.Debug)
+}
 
+#derive(@debug.Debug)
 pub(all) suberror SchemeException {
   UndefineVar(@symbol.Symbol)
   CallNonProcedure
   ArgumentCount
-  TypeError(Int)
-  InvalidArgument(Int)
+  TypeError(Int32)
+  InvalidArgument(Int32)
   DevideZero
-} derive(@debug.Debug)
+}
 
 type SyntaxError
 
@@ -57,6 +61,7 @@ pub struct Closure {
 }
 pub impl Show for Closure
 
+#derive(@debug.Debug)
 pub enum CoreForm {
   SelfEval(Value)
   Var(@symbol.Symbol)
@@ -67,7 +72,7 @@ pub enum CoreForm {
   Apply(CoreForm, FixedArray[CoreForm])
   Set(@symbol.Symbol, CoreForm)
   Define(@symbol.Symbol, CoreForm)
-} derive(@debug.Debug)
+}
 #as_free_fn
 pub fn CoreForm::compile(Self) -> Inst
 pub impl FromSexp for CoreForm
@@ -100,8 +105,8 @@ pub enum Inst {
   Close(FixedArray[@symbol.Symbol], Inst, @symbol.Symbol?, Inst)
   Branch(Inst, Inst)
   Save(Inst, Inst)
-  Args(Int, Inst)
-  Push(Int, Inst)
+  Args(Int32, Inst)
+  Push(Int32, Inst)
   Apply
   Set(@symbol.Symbol, Inst)
   Define(@symbol.Symbol, Inst)
@@ -131,7 +136,7 @@ pub(all) enum Value {
   True
   False
   Pair(Value, Value)
-  Int(Int)
+  Int(Int32)
   Double(Double)
   Symbol(@symbol.Symbol)
   String(String)
@@ -141,12 +146,15 @@ pub(all) enum Value {
   Continuation(Frame?)
 }
 pub fn Value::bool(Bool) -> Self
+pub fn Value::default() -> Self
 pub fn Value::eq(Self, Self) -> Bool
+pub fn Value::equal(Self, Self) -> Bool
 pub fn Value::list(FixedArray[Self]) -> Self
-pub fn Value::list_tail_and_length(Self) -> (Self, Int)
+pub fn Value::list_tail_and_length(Self) -> (Self, Int32)
 pub fn Value::symbol(String) -> Self
 pub fn Value::to_core_form(Self) -> CoreForm raise FromSexpError
-pub fn Value::unsafe_to_fixedarray(Self, Int) -> FixedArray[Self]
+pub fn Value::to_string(Self) -> String
+pub fn Value::unsafe_to_fixedarray(Self, Int32) -> FixedArray[Self]
 pub impl ToSexp for Value
 pub impl Default for Value
 pub impl Eq for Value
@@ -160,19 +168,19 @@ pub(open) trait FromSexp {
   #as_free_fn
   fn from_sexp(Value) -> Self raise FromSexpError
 }
-pub impl FromSexp for Json
+pub impl FromSexp for @json.Json
 
 pub(open) trait ToSexp {
   #as_free_fn
   fn to_sexp(Self) -> Value
 }
 pub impl ToSexp for Bool
-pub impl ToSexp for Int
+pub impl ToSexp for Int32
 pub impl ToSexp for Double
 pub impl ToSexp for String
 pub impl[A : ToSexp] ToSexp for FixedArray[A]
 pub impl ToSexp for @symbol.Symbol
 pub impl[A : ToSexp] ToSexp for Array[A]
 pub impl[A : ToSexp, B : ToSexp] ToSexp for Iter2[A, B]
-pub impl ToSexp for Json
+pub impl ToSexp for @json.Json
 pub impl[A : ToSexp, B : ToSexp] ToSexp for (A, B)

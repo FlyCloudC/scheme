@@ -5,9 +5,10 @@ pub(open) trait ToSexp {
 }
 
 ///|
+#derive(Debug)
 pub(all) suberror FromSexpError {
   FromSexpError(Value)
-} derive(Debug)
+}
 
 ///|
 pub(open) trait FromSexp {
@@ -21,7 +22,7 @@ pub impl ToSexp for Value with fn to_sexp(self) {
 }
 
 ///|
-pub impl ToSexp for Int with fn to_sexp(self) {
+pub impl ToSexp for Int32 with fn to_sexp(self) {
   Int(self)
 }
 

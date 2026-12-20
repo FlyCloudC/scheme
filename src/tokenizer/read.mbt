@@ -1,5 +1,7 @@
 ///|
-pub fn read(code : StringView) -> Array[(Token, Int, Int)] raise ReadException {
+pub fn read(
+  code : StringView,
+) -> Array[(Token, Int32, Int32)] raise ReadException {
   let tokens = []
   for c_rest = code; c_rest is [c, .. rest]; {
     match c {
@@ -33,7 +35,7 @@ fn read_next_token(
         ['f', .. rest] => (SF, rest)
         _ => raise InvalidAfterSharp(rest)
       }
-    '0'..='9' as c => read_number(c, rest)
+    '0'..<='9' as c => read_number(c, rest)
     '"' => read_string(rest)
     _ => read_symbol(c, rest)
   }
@@ -43,7 +45,7 @@ fn read_next_token(
 fn read_number(c : Char, rest : StringView) -> (Token, StringView) {
   for rest = rest, acc = c.to_int() - '0' {
     match rest {
-      ['0'..='9' as c, .. rest] => continue rest, acc * 10 + (c.to_int() - '0')
+      ['0'..<='9' as c, .. rest] => continue rest, acc * 10 + (c.to_int() - '0')
       ['.', .. rest] => break read_double(acc, rest)
       _ => break (Int(acc), rest)
     }
@@ -51,10 +53,10 @@ fn read_number(c : Char, rest : StringView) -> (Token, StringView) {
 }
 
 ///|
-fn read_double(acc : Int, rest : StringView) -> (Token, StringView) {
+fn read_double(acc : Int32, rest : StringView) -> (Token, StringView) {
   for rest = rest, acc = acc.to_double(), i = 0.1 {
     match rest {
-      ['0'..='9' as c, .. rest] =>
+      ['0'..<='9' as c, .. rest] =>
         continue rest, acc + i * (c.to_int() - '0').to_double(), i / 10
       _ => break (Double(acc), rest)
     }
@@ -74,7 +76,7 @@ fn read_comment(rest : StringView) -> StringView {
 
 ///|
 fn read_string(rest : StringView) -> (Token, StringView) raise ReadException {
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   for rest = rest {
     match rest {
       ['\\', .. rest] =>
@@ -98,7 +100,7 @@ fn read_string(rest : StringView) -> (Token, StringView) raise ReadException {
 
 ///|
 fn read_symbol(c : Char, rest : StringView) -> (Token, StringView) {
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   b.write_char(c)
   for rest = rest {
     match rest {

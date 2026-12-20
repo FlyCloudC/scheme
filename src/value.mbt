@@ -34,6 +34,9 @@ pub impl Default for Value with fn default() {
 }
 
 ///|
+pub extend Value with Default::{default}
+
+///|
 pub fn Value::eq(self : Value, other : Value) -> Bool {
   match (self, other) {
     (Nil | True | False | Pair(_) | Int(_) | Double(_) | String(_), _) =>
@@ -50,7 +53,7 @@ pub fn Value::eq(self : Value, other : Value) -> Bool {
 pub impl Eq for Value with fn equal(self, other) {
   match (self, other) {
     (Nil, Nil) | (True, True) | (False, False) => true
-    (Int(a), Int(b)) => Int::equal(a, b)
+    (Int(a), Int(b)) => Int32::equal(a, b)
     (Double(a), Double(b)) => Double::equal(a, b)
     (Symbol(a), Symbol(b)) => Symbol::equal(a, b)
     (String(a), String(b)) => String::equal(a, b)
@@ -60,6 +63,9 @@ pub impl Eq for Value with fn equal(self, other) {
     _ => false
   }
 }
+
+///|
+pub extend Value with Eq::{equal}
 
 ///|
 fn recur_equal(a : Value, b : Value) -> Bool {
@@ -103,6 +109,9 @@ pub impl Show for Value with fn output(self, logger) {
 }
 
 ///|
+pub extend Value with Show::{to_string}
+
+///|
 pub impl Debug for Value with fn to_repr(self) {
   Repr::opaque_("Value", Repr::literal(self.to_string()))
 }
@@ -126,7 +135,7 @@ pub fn Value::list(vs : FixedArray[Value]) -> Value {
 }
 
 ///|
-pub fn Value::list_tail_and_length(self : Value) -> (Value, Int) {
+pub fn Value::list_tail_and_length(self : Value) -> (Value, Int32) {
   for p = self, len = 0; p is Pair(_, r); {
     continue r, len + 1
   } nobreak {
@@ -137,7 +146,7 @@ pub fn Value::list_tail_and_length(self : Value) -> (Value, Int) {
 ///|
 pub fn Value::unsafe_to_fixedarray(
   self : Value,
-  length : Int,
+  length : Int32,
 ) -> FixedArray[Value] {
   let res = FixedArray::make(length, Value::default())
   for i = 0, p = self; p is Pair(l, r); {

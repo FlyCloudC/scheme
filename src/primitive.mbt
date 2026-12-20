@@ -15,7 +15,7 @@ fn special(p : Primitive) -> (Symbol, Value) {
 ///|
 fn fold_args_d(
   args : FixedArray[Value],
-  i : Int,
+  i : Int32,
   init : Double,
   fdd : (Double, Double) -> Double,
 ) -> Value raise SchemeException {
@@ -36,9 +36,9 @@ fn fold_args_d(
 ///|
 fn fold_args_i(
   args : FixedArray[Value],
-  i : Int,
-  init : Int,
-  fii : (Int, Int) -> Int,
+  i : Int32,
+  init : Int32,
+  fii : (Int32, Int32) -> Int32,
   fdd : (Double, Double) -> Double,
 ) -> Value raise SchemeException {
   let mut acci = init
@@ -100,24 +100,24 @@ pub let number_primitive : ReadOnlyArray[(Symbol, Value)] = [
       _ => raise ArgumentCount
     }
   }),
-  normal("+", args => fold_args_i(args, 0, 0, Int::add, Double::add)),
+  normal("+", args => fold_args_i(args, 0, 0, Int32::add, Double::add)),
   normal("-", args => {
     match args {
       [] => raise ArgumentCount
-      [Int(arg0)] => Int(Int::neg(arg0))
+      [Int(arg0)] => Int(Int32::neg(arg0))
       [Double(arg0)] => Double(Double::neg(arg0))
-      [Int(arg0), ..] => fold_args_i(args, 1, arg0, Int::sub, Double::sub)
+      [Int(arg0), ..] => fold_args_i(args, 1, arg0, Int32::sub, Double::sub)
       [Double(arg0), ..] => fold_args_d(args, 1, arg0, Double::sub)
       _ => raise TypeError(0)
     }
   }),
-  normal("*", args => fold_args_i(args, 0, 1, Int::mul, Double::mul)),
+  normal("*", args => fold_args_i(args, 0, 1, Int32::mul, Double::mul)),
   normal("/", args => {
     match args {
       [] => raise ArgumentCount
-      [Int(arg0)] => Int(Int::div(1, arg0))
+      [Int(arg0)] => Int(Int32::div(1, arg0))
       [Double(arg0)] => Double(Double::div(1, arg0))
-      [Int(arg0), ..] => fold_args_i(args, 1, arg0, Int::div, Double::div)
+      [Int(arg0), ..] => fold_args_i(args, 1, arg0, Int32::div, Double::div)
       [Double(arg0), ..] => fold_args_d(args, 1, arg0, Double::div)
       _ => raise TypeError(0)
     }
@@ -207,7 +207,7 @@ pub let string_primitive : ReadOnlyArray[(Symbol, Value)] = [
     }
   }),
   normal("string-append", args => {
-    let b = StringBuilder::new()
+    let b = StringBuilder()
     for i, v in args {
       guard v is String(str) else { raise TypeError(i) }
       b.write_string(str)

@@ -6,16 +6,18 @@ import {
 }
 
 // Values
-pub fn read(StringView) -> Array[(Token, Int, Int)] raise ReadException
+pub fn read(StringView) -> Array[(Token, Int32, Int32)] raise ReadException
 
 // Errors
+#derive(@debug.Debug)
 pub suberror ReadException {
   UnterminatedString(StringView)
   InvalidStringEscaping(StringView)
   InvalidAfterSharp(StringView)
-} derive(@debug.Debug)
+}
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum Token {
   Lp
   Rp
@@ -24,11 +26,11 @@ pub(all) enum Token {
   Dot
   ST
   SF
-  Int(Int)
+  Int(Int32)
   Double(Double)
   Symbol(String)
   String(String)
-} derive(Eq, @debug.Debug)
+}
 
 // Type aliases
 
